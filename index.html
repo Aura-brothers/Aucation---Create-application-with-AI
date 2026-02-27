@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aucation – Create Apps with Code & AI</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins, Arial;
+}
+
+body{
+background:linear-gradient(135deg,#eef2ff,#e0f7fa);
+min-height:100vh;
+overflow-x:hidden;
+transition:0.3s;
+}
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.topbar{
+display:flex;
+align-items:center;
+justify-content:center;
+height:60px;
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+}
+
+.menu{
+position:absolute;
+left:20px;
+font-size:22px;
+cursor:pointer;
+}
+
+.sidebar{
+position:fixed;
+left:-250px;
+top:0;
+width:250px;
+height:100%;
+background:white;
+padding:20px;
+transition:0.3s;
+box-shadow:2px 0 10px rgba(0,0,0,0.2);
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+text-decoration:none;
+color:black;
+border-radius:8px;
+margin-top:10px;
+}
+
+.sidebar a:hover{
+background:#eee;
+}
+
+.showSidebar{
+left:0;
+}
+
+.main{
+padding:30px;
+text-align:center;
+}
+
+.bigTitle{
+font-size:30px;
+margin-bottom:40px;
+}
+
+.buttons{
+display:flex;
+flex-direction:column;
+gap:20px;
+align-items:center;
+}
+
+.btn{
+width:220px;
+padding:18px;
+border:none;
+border-radius:30px;
+font-size:18px;
+color:white;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+.green{background:#2ecc71;}
+.blue{background:#3498db;}
+.purple{background:#9b59b6;}
+
+.editor{
+display:none;
+padding:20px;
+}
+
+textarea{
+width:100%;
+height:200px;
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+button.small{
+margin-top:10px;
+padding:10px 16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.output{
+margin-top:15px;
+padding:10px;
+background:#eee;
+border-radius:8px;
+}
+
+iframe{
+width:100%;
+height:200px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+
+.chat{
+height:300px;
+overflow:auto;
+border:1px solid #ddd;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+background:white;
+}
+
+.message{
+margin:6px 0;
+}
+
+.user{
+text-align:right;
+}
+
+.ai{
+text-align:left;
+}
+
+.inputRow{
+display:flex;
+gap:10px;
+}
+
+input{
+flex:1;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.toast{
+position:fixed;
+bottom:20px;
+right:20px;
+background:black;
+color:white;
+padding:10px 15px;
+border-radius:8px;
+opacity:0;
+transition:0.3s;
+}
+
+.toast.show{
+opacity:1;
+}
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.modalBox{
+background:white;
+padding:20px;
+border-radius:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar" id="sidebar">
+<a onclick="goHome()">Home</a>
+<a onclick="toast('Projects feature coming soon')">Projects</a>
+<a onclick="toast('Settings coming soon')">Settings</a>
+<a onclick="toggleDark()">Dark / Light Mode</a>
+</div>
+
+<div class="topbar">
+<div class="menu" onclick="toggleMenu()">☰</div>
+<h3 id="pageTitle">Home Page</h3>
+</div>
+
+<div class="main" id="home">
+
+<h1 class="bigTitle">
+Hello User, Welcome to Aucation – Create App With
+</h1>
+
+<div class="buttons">
+<button class="btn green" onclick="openPython()">🐍 Python</button>
+<button class="btn blue" onclick="openHTML()">💻 HTML</button>
+<button class="btn purple" onclick="openAI()">🤖 AI Assistant</button>
+</div>
+
+</div>
+
+<!-- PYTHON -->
+<div class="editor" id="pythonPage">
+
+<h2>Python Code Editor</h2>
+
+<textarea id="pythonCode"></textarea>
+
+<br>
+
+<button class="small" onclick="runPython()">Run</button>
+<button class="small" onclick="clearPython()">Clear</button>
+
+<div class="output" id="pythonOutput"></div>
+
+<br>
+
+<button class="small" onclick="exportPython()">📦 Export App</button>
+<button class="small" onclick="deploy()">🚀 Publish / Deploy</button>
+
+</div>
+
+<!-- HTML -->
+<div class="editor" id="htmlPage">
+
+<h2>HTML Code Editor</h2>
+
+<textarea id="htmlCode"></textarea>
+
+<br>
+
+<button class="small" onclick="runHTML()">Run</button>
+<button class="small" onclick="clearHTML()">Clear</button>
+
+<iframe id="preview"></iframe>
+
+<br>
+
+<button class="small" onclick="exportHTML()">📦 Export Website</button>
+<button class="small" onclick="deploy()">🚀 Publish / Deploy</button>
+
+</div>
+
+<!-- AI -->
+<div class="editor" id="aiPage">
+
+<h2>AI Assistant</h2>
+
+<div class="chat" id="chat"></div>
+
+<div class="inputRow">
+<input id="userInput" placeholder="Ask AI to generate code...">
+<button onclick="sendAI()">Send</button>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modalBox">
+<h3>Deploy App</h3>
+<input id="appName" placeholder="Enter app name">
+<br><br>
+<button onclick="confirmDeploy()">Deploy</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const API_KEY="PASTE_YOUR_API_KEY_HERE"
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("showSidebar")
+}
+
+function showPage(page){
+document.getElementById("home").style.display="none"
+document.querySelectorAll(".editor").forEach(e=>e.style.display="none")
+document.getElementById(page).style.display="block"
+}
+
+function goHome(){
+document.getElementById("home").style.display="block"
+document.querySelectorAll(".editor").forEach(e=>e.style.display="none")
+document.getElementById("pageTitle").innerText="Home Page"
+}
+
+function openPython(){
+showPage("pythonPage")
+document.getElementById("pageTitle").innerText="Python Editor"
+}
+
+function openHTML(){
+showPage("htmlPage")
+document.getElementById("pageTitle").innerText="HTML Editor"
+}
+
+function openAI(){
+showPage("aiPage")
+document.getElementById("pageTitle").innerText="AI Assistant"
+}
+
+function runPython(){
+document.getElementById("pythonOutput").innerText="Simulated Python Output"
+}
+
+function clearPython(){
+document.getElementById("pythonCode").value=""
+}
+
+function runHTML(){
+let code=document.getElementById("htmlCode").value
+document.getElementById("preview").srcdoc=code
+}
+
+function clearHTML(){
+document.getElementById("htmlCode").value=""
+}
+
+function exportPython(){
+
+let code=document.getElementById("pythonCode").value
+
+let blob=new Blob([code],{type:"text/plain"})
+
+let a=document.createElement("a")
+
+a.href=URL.createObjectURL(blob)
+
+a.download="app.py"
+
+a.click()
+
+}
+
+function exportHTML(){
+
+let code=document.getElementById("htmlCode").value
+
+let blob=new Blob([code],{type:"text/html"})
+
+let a=document.createElement("a")
+
+a.href=URL.createObjectURL(blob)
+
+a.download="website.html"
+
+a.click()
+
+}
+
+function deploy(){
+document.getElementById("modal").style.display="flex"
+}
+
+function confirmDeploy(){
+document.getElementById("modal").style.display="none"
+toast("App Deployed Successfully 🚀")
+}
+
+function toast(msg){
+let t=document.getElementById("toast")
+t.innerText=msg
+t.classList.add("show")
+setTimeout(()=>t.classList.remove("show"),3000)
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark")
+}
+
+async function sendAI(){
+
+let input=document.getElementById("userInput")
+
+let text=input.value
+
+if(!text)return
+
+addMessage(text,"user")
+
+input.value=""
+
+addMessage("AI is thinking...","ai")
+
+try{
+
+let res=await fetch("https://api.openai.com/v1/chat/completions",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+API_KEY
+},
+
+body:JSON.stringify({
+
+model:"gpt-4o-mini",
+
+messages:[
+{role:"user",content:text}
+]
+
+})
+
+})
+
+let data=await res.json()
+
+let reply=data.choices[0].message.content
+
+document.querySelector(".ai:last-child").innerText=reply
+
+}catch{
+
+document.querySelector(".ai:last-child").innerText="Error contacting AI"
+
+}
+
+}
+
+function addMessage(msg,type){
+
+let chat=document.getElementById("chat")
+
+let div=document.createElement("div")
+
+div.className="message "+type
+
+div.innerText=msg
+
+chat.appendChild(div)
+
+chat.scrollTop=chat.scrollHeight
+
+}
+
+setInterval(()=>{
+
+localStorage.setItem("pythonCode",document.getElementById("pythonCode").value)
+localStorage.setItem("htmlCode",document.getElementById("htmlCode").value)
+
+},5000)
+
+window.onload=()=>{
+
+document.getElementById("pythonCode").value=localStorage.getItem("pythonCode")||""
+document.getElementById("htmlCode").value=localStorage.getItem("htmlCode")||""
+
+}
+
+</script>
+
+</body>
+</html>
